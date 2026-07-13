@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html class="h-full" lang="vi">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Bản đồ Di tích Lịch sử Hà Nam</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/driver.js@1.0.1/dist/driver.css" />
+  <script src="https://cdn.jsdelivr.net/npm/driver.js@1.0.1/dist/driver.js.iife.js"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary": "#F27024", 
+            "secondary": "#1E2B58",
+            "tertiary": "#524eb6",
+            "surface-container-lowest": "#ffffff",
+            "primary-container": "#ff9d5c",
+            "on-surface-variant": "#595c5e",
+            "on-background": "#2c2f31",
+            "background": "#f5f7f9",
+            "surface": "#f5f7f9"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "2xl": "1rem",
+            "3xl": "1.5rem",
+            "full": "9999px"
+          },
+          "fontFamily": {
+            "headline": ["Plus Jakarta Sans"],
+            "body": ["Plus Jakarta Sans"],
+            "label": ["Plus Jakarta Sans"]
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .glass {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(20px);
+    }
+
+    .map-container {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @keyframes clusterIn {
+      0% {
+        transform: scale(0);
+        opacity: 0;
+      }
+
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+  </style>
+  <!-- Pannellum 360 viewer -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
+</head>
+
+<body class="bg-background text-on-surface h-full">
+  <div class="map-container overflow-hidden">
+    <!-- Main Map Layer -->
+    <div id="map" class="absolute inset-0 w-full h-full z-0"></div>
+
+    <!-- Top Navigation & Search Shell -->
+    <header
+      class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 h-16 bg-white/85 dark:bg-slate-900/85 backdrop-blur-xl rounded-2xl mt-4 mx-4 shadow-[0_12px_40px_rgba(0,98,137,0.08)]">
+      <div class="flex items-center gap-4 flex-1">
+        <div id="app-logo"
+          class="text-xl font-black bg-gradient-to-r from-[#F27024] to-[#ff9d5c] bg-clip-text text-transparent font-['Plus_Jakarta_Sans'] tracking-tighter">
+          Bản đồ số <span class="text-[#1E2B58]">di tích lịch sử</span>
+        </div>
+        <!-- Search Bar -->
+        <div id="search-container" class="relative flex-1 max-w-md group">
+          <div
+            class="flex items-center bg-surface-container-lowest rounded-full px-4 py-2 w-full shadow-sm border border-slate-200 focus-within:border-primary/30 focus-within:shadow-[0_4px_20px_rgba(0,0,0,0.05)] transition-all">
+            <span class="material-symbols-outlined text-slate-400 mr-2" data-icon="search">search</span>
+            <input id="search-input"
+              class="bg-transparent border-none focus:ring-0 text-sm w-full placeholder:text-slate-400"
+              placeholder="Tìm kiếm di tích lịch sử..." type="text" autocomplete="off" />
+          </div>
+          <!-- Search Results Dropdown -->
+          <div id="search-results"
+            class="absolute top-full left-0 right-0 mt-2 bg-white/95 backdrop-blur-xl border border-slate-200 rounded-2xl shadow-2xl z-[1001] hidden flex-col overflow-hidden max-h-[300px] overflow-y-auto no-scrollbar">
+          </div>
+        </div>
+
+        <!-- Province Dropdown -->
+        <div
+          class="hidden md:flex relative items-center bg-surface-container-lowest rounded-full px-4 py-2 shadow-sm border border-slate-200 cursor-pointer hover:bg-slate-50 transition-colors custom-dropdown mr-2"
+          id="province-dropdown">
+          <span class="text-sm font-medium text-on-surface whitespace-nowrap" id="province-dropdown-label"
+            style="max-width: 140px; overflow: hidden; text-overflow: ellipsis;">Chọn Tỉnh/Thành</span>
+          <span class="material-symbols-outlined ml-2 text-slate-400 dropdown-icon"
+            data-icon="keyboard_arrow_down">keyboard_arrow_down</span>
+          <div class="dropdown-list text-left hidden" id="province-dropdown-list">
+            <!-- Dynamic items injected here -->
+          </div>
+        </div>
+
+        <!-- Category Select / Ward Dropdown -->
+        <div
+          class="hidden md:flex relative items-center bg-surface-container-lowest rounded-full px-4 py-2 shadow-sm border border-slate-200 cursor-pointer hover:bg-slate-50 transition-colors custom-dropdown"
+          id="ward-dropdown">
+          <span class="text-sm font-medium text-on-surface whitespace-nowrap" id="dropdown-label"
+            style="max-width: 140px; overflow: hidden; text-overflow: ellipsis;">Tất cả Phường/Xã</span>
+          <span class="material-symbols-outlined ml-2 text-slate-400 dropdown-icon"
+            data-icon="keyboard_arrow_down">keyboard_arrow_down</span>
+          <div class="dropdown-list text-left hidden" id="dropdown-list">
+            <div class="dropdown-item font-semibold" data-id="">Tất cả Phường/Xã</div>
+            <!-- Dynamic items injected here -->
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <a href="http://127.0.0.1:8005/admin/login" target="_blank"
+          class="hidden sm:flex items-center gap-2 px-4 py-2 bg-orange-50 text-[#F27024] rounded-full hover:bg-orange-100 transition-all font-bold text-xs shadow-sm border border-orange-100 active:scale-95 group">
+          <span class="material-symbols-outlined text-[18px]">admin_panel_settings</span>
+          <span>Quản trị</span>
+        </a>
+        <button class="p-2 rounded-full hover:bg-slate-100/50 transition-all active:scale-90 text-[#F27024]">
+          <span class="material-symbols-outlined" data-icon="home">home</span>
+        </button>
+        <button id="help-button" class="p-2 rounded-full hover:bg-slate-100/50 transition-all active:scale-90 text-[#F27024]">
+          <span class="material-symbols-outlined" data-icon="help">help</span>
+        </button>
+        <div class="flex items-center ml-2 px-3 py-1 bg-slate-100 rounded-lg border border-slate-200">
+          <span class="text-[10px] font-black text-[#1E2B58] whitespace-nowrap">FPL <span class="text-[#F27024]">HÀ NAM</span></span>
+        </div>
+      </div>
+    </header>
+    
+    <!-- Left Statistics Panel -->
+    <aside id="stats-panel"
+      class="fixed left-6 top-24 w-72 glass z-40 rounded-[2.5rem] shadow-2xl border border-white/20 transition-all duration-500 translate-x-[-120%] flex flex-col overflow-hidden">
+      <div class="bg-gradient-to-r from-[#F27024] to-[#ff9d5c] p-6 text-white relative">
+        <div class="flex items-center justify-between pr-6">
+          <h3 class="text-base font-black uppercase tracking-tighter">Thống kê khu vực</h3>
+        </div>
+        <p id="stats-ward-name" class="text-sm font-bold opacity-95 mt-1">Phường Minh Khai</p>
+        
+        <!-- Close button for stats - Positioned better -->
+        <button id="close-stats" class="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full bg-white/20 hover:bg-white/40 transition-all active:scale-90">
+          <span class="material-symbols-outlined text-lg">close</span>
+        </button>
+      </div>
+      
+      <div class="p-6 flex flex-col gap-5">
+        <!-- Total Relics -->
+        <div class="flex flex-col">
+          <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Tổng số di tích</span>
+          <div class="flex items-baseline gap-2 mt-1">
+            <span id="stats-total" class="text-5xl font-black text-[#1E2B58] tracking-tighter">0</span>
+            <span class="text-xs font-extrabold text-slate-400 uppercase">Địa điểm</span>
+          </div>
+        </div>
+
+      </div>
+    </aside>
+
+    <!-- Right Side Widgets -->
+    <aside class="fixed right-6 top-24 flex flex-col gap-4 z-40 items-end">
+      <!-- Top Utility Row -->
+      <div class="flex items-center gap-3">
+        <!-- Locate Button -->
+        <button id="btn-locate"
+          class="glass w-14 h-14 flex items-center justify-center rounded-2xl shadow-lg text-primary hover:bg-white transition-all">
+          <span class="material-symbols-outlined">explore</span>
+        </button>
+
+        <!-- Zoom Pill -->
+        <div class="glass flex items-center rounded-2xl shadow-lg border border-white/20 h-14 overflow-hidden">
+          <button id="zoom-in"
+            class="w-14 h-14 flex items-center justify-center hover:bg-white text-primary transition-all">
+            <span class="material-symbols-outlined">add</span>
+          </button>
+          <div class="w-px h-8 bg-slate-200/50"></div>
+          <div id="zoom-percent"
+            class="px-1 text-[11px] font-black text-primary min-w-[42px] text-center bg-white/50 h-full flex items-center justify-center tracking-tighter">
+            100%</div>
+          <div class="w-px h-8 bg-slate-200/50"></div>
+          <button id="zoom-out"
+            class="w-14 h-14 flex items-center justify-center hover:bg-white text-primary transition-all">
+            <span class="material-symbols-outlined">remove</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Content Area: Weather + Sidebar Buttons -->
+      <div class="flex gap-3 items-start">
+        <!-- Expanded Weather Widget -->
+        <div class="glass p-6 rounded-[2.5rem] shadow-2xl border border-white/20 min-w-[280px]">
+          <div class="flex items-baseline justify-between mb-4">
+            <span id="weather-temp" class="text-6xl font-black text-primary tracking-tighter">--°C</span>
+            <div class="text-right">
+              <span class="text-2xl font-bold text-slate-700 block">Phủ Lý</span>
+              <span id="weather-icon" class="material-symbols-outlined text-3xl text-amber-500">wb_sunny</span>
+            </div>
+          </div>
+          <div
+            class="grid grid-cols-2 gap-x-4 gap-y-1 text-[10px] font-extrabold uppercase tracking-widest text-slate-500">
+            <div class="flex items-center gap-1">Gió <span id="wind-speed" class="text-primary ml-auto">-- m/s</span>
+            </div>
+            <div class="flex items-center gap-1">Độ ẩm <span id="humidity" class="text-primary ml-auto">--%</span></div>
+          </div>
+        </div>
+
+        <!-- Sidebar Actions -->
+        <div class="flex flex-col gap-3">
+          <!-- Mở Bản Đồ 3D Button (Collapsed State) -->
+          <button id="mini-map-collapsed" class="w-14 h-14 rounded-2xl shadow-lg hover:scale-105 active:scale-95 transition-all flex items-center justify-center group relative" style="background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(16px); border: 1px solid rgba(0,0,0,0.08); box-shadow: 0 4px 20px rgba(0,0,0,0.08);">
+            <span class="material-symbols-outlined text-[#F27024] text-2xl group-hover:rotate-12 transition-transform duration-300">map</span>
+            <!-- Small tooltip label pointing left -->
+            <div class="absolute right-16 bg-slate-800 text-white text-[10px] font-bold px-2 py-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none shadow-md">
+              Mở bản đồ 3D
+            </div>
+          </button>
+
+          <!-- Map Layer Switcher (Moved here to push content) -->
+          <div id="layer-switcher" class="flex flex-col gap-3">
+            <button id="layer-toggle"
+              class="glass w-14 h-14 rounded-2xl shadow-lg border-2 border-white overflow-hidden transition-all hover:scale-105 active:scale-95 flex items-center justify-center">
+              <div id="current-layer-thumb" class="w-full h-full relative">
+                <img src="https://mt1.google.com/vt/lyrs=m&x=1516&y=811&z=11&apistyle=s.t%3A2%7Cp.v%3Aoff"
+                  class="w-full h-full object-cover">
+                <div class="layer-label">Street</div>
+              </div>
+            </button>
+
+            <!-- Dropdown Menu (Now part of the flow) -->
+            <div id="layer-menu" class="hidden flex-col gap-3 origin-top transition-all duration-300">
+              <button
+                class="layer-option glass w-14 h-14 rounded-2xl overflow-hidden shadow-xl border-2 border-white transition-all hover:scale-110 active:scale-90"
+                data-layer="roadmap">
+                <div class="layer-thumb bg-slate-300">
+                  <img src="https://mt1.google.com/vt/lyrs=m&x=1516&y=811&z=11" class="w-full h-full object-cover">
+                  <div class="layer-label">Roadmap</div>
+                </div>
+              </button>
+              <button
+                class="layer-option glass w-14 h-14 rounded-2xl overflow-hidden shadow-xl border-2 border-white transition-all hover:scale-110 active:scale-90"
+                data-layer="satellite">
+                <div class="layer-thumb bg-emerald-900">
+                  <img src="https://mt1.google.com/vt/lyrs=y&x=1516&y=811&z=11" class="w-full h-full object-cover">
+                  <div class="layer-label">Satellite</div>
+                </div>
+              </button>
+
+              <button
+                class="layer-option glass w-14 h-14 rounded-2xl overflow-hidden shadow-xl border-2 border-white transition-all hover:scale-110 active:scale-90"
+                data-layer="cleanmap">
+                <div class="layer-thumb bg-slate-100">
+                  <img src="https://mt1.google.com/vt/lyrs=m&x=1516&y=811&z=11&apistyle=s.t%3A2%7Cp.v%3Aoff"
+                    class="w-full h-full object-cover">
+                  <div class="layer-label">Street</div>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+
+
+    <!-- Sidebar Overlay -->
+    <aside id="sidebar"
+      class="fixed right-0 top-0 h-full w-full sm:w-[480px] md:w-[540px] glass z-[1000] shadow-[-10px_0_30px_rgba(0,0,0,0.1)] transition-transform duration-300 translate-x-full border-l border-white/40 flex flex-col">
+      <div class="relative w-full h-[280px] overflow-hidden">
+        <img id="sidebar-img" src="" alt="Place Image" class="w-full h-full object-cover transform hover:scale-105 duration-700 ease-out" />
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/40 to-transparent"></div>
+        <button id="close-sidebar"
+          class="absolute top-4 right-4 w-10 h-10 rounded-full glass flex items-center justify-center text-primary shadow-lg hover:bg-white hover:scale-105 transition-all">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      
+      <!-- Tab Selector -->
+      <div class="flex bg-slate-100/50 backdrop-blur px-6 border-b border-slate-200">
+        <button id="sidebar-tab-info" class="flex-1 py-4 text-sm font-black text-[#F27024] border-b-2 border-[#F27024] focus:outline-none transition-all flex items-center justify-center gap-2">
+          <span class="material-symbols-outlined text-[18px]">info</span>
+          Thông tin chi tiết
+        </button>
+        <button id="sidebar-tab-desc" class="flex-1 py-4 text-sm font-bold text-slate-500 border-b-2 border-transparent hover:text-slate-700 hover:border-slate-300 focus:outline-none transition-all flex items-center justify-center gap-2">
+          <span class="material-symbols-outlined text-[18px]">history_edu</span>
+          Lịch sử & Mô tả
+        </button>
+      </div>
+
+      <div class="p-6 flex flex-col gap-4 overflow-y-auto flex-1 no-scrollbar">
+        <!-- Title and general classification tag (Visible on both tabs) -->
+        <div class="flex flex-col gap-2">
+          <h2 id="sidebar-name" class="text-2xl font-black text-sky-950 leading-tight tracking-tight"></h2>
+          <div
+            class="inline-block px-3 py-1 bg-sky-100 text-sky-700 rounded-full text-xs font-bold uppercase tracking-wide self-start shadow-sm border border-sky-200"
+            id="sidebar-category">Di Tích</div>
+        </div>
+        
+        <div class="h-px w-full bg-slate-100 my-1"></div>
+
+        <!-- TAB CONTENT: INFO -->
+        <div id="sidebar-content-info" class="flex flex-col gap-4">
+          <!-- Grid details -->
+          <div class="grid grid-cols-2 gap-3">
+            <!-- Full width card for Address -->
+            <div class="col-span-2 flex items-start gap-3 p-3 bg-white/60 rounded-2xl border border-white/80 shadow-sm">
+              <span class="material-symbols-outlined text-[#F27024] text-[20px] mt-0.5">location_on</span>
+              <div class="flex flex-col">
+                <span class="text-[9px] font-black text-slate-400 uppercase tracking-widest">Địa chỉ</span>
+                <span id="sidebar-address" class="text-xs font-bold text-slate-800 mt-0.5"></span>
+              </div>
+            </div>
+
+            <!-- Card for Cấp xếp hạng -->
+            <div class="flex items-start gap-3 p-3 bg-white/60 rounded-2xl border border-white/80 shadow-sm">
+              <span class="material-symbols-outlined text-[#F27024] text-[20px] mt-0.5">verified</span>
+              <div class="flex flex-col">
+                <span class="text-[9px] font-black text-slate-400 uppercase tracking-widest">Cấp xếp hạng</span>
+                <span id="sidebar-category-relic" class="text-xs font-bold text-slate-800 mt-0.5"></span>
+              </div>
+            </div>
+
+            <!-- Card for Loại hình di tích -->
+            <div class="flex items-start gap-3 p-3 bg-white/60 rounded-2xl border border-white/80 shadow-sm">
+              <span class="material-symbols-outlined text-[#F27024] text-[20px] mt-0.5">category</span>
+              <div class="flex flex-col">
+                <span class="text-[9px] font-black text-slate-400 uppercase tracking-widest">Loại hình</span>
+                <span id="sidebar-type" class="text-xs font-bold text-slate-800 mt-0.5"></span>
+              </div>
+            </div>
+
+
+
+            <!-- Card for Năm công nhận xếp hạng -->
+            <div class="flex items-start gap-3 p-3 bg-white/60 rounded-2xl border border-white/80 shadow-sm col-span-2">
+              <span class="material-symbols-outlined text-[#F27024] text-[20px] mt-0.5">military_tech</span>
+              <div class="flex flex-col">
+                <span class="text-[9px] font-black text-slate-400 uppercase tracking-widest">Năm công nhận xếp hạng</span>
+                <span id="sidebar-approved-year" class="text-xs font-bold text-slate-800 mt-0.5"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-col gap-3 mt-2">
+            <!-- Panorama 360 Button -->
+            <button id="sidebar-panorama-360"
+              class="hidden w-full bg-gradient-to-r from-sky-600 to-indigo-600 text-white py-4 rounded-xl font-bold flex items-center justify-center gap-2 shadow-lg shadow-sky-200 hover:shadow-sky-300 transition-all hover:scale-[1.02] active:scale-[0.98]">
+              <span class="material-symbols-outlined animate-pulse">360</span>
+              Xem ảnh không gian 360° 🌌
+            </button>
+
+            <!-- Directions Button -->
+            <button id="sidebar-directions"
+              class="w-full bg-gradient-to-r from-[#F27024] to-[#ff9d5c] text-white py-4 rounded-xl font-bold flex items-center justify-center gap-2 shadow-lg shadow-orange-200 hover:shadow-orange-300 transition-all hover:scale-[1.02] active:scale-[0.98]">
+              <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">directions</span>
+              Chỉ đường đến đây
+            </button>
+
+            <!-- Clear Route Button (Hidden by default) -->
+            <button id="btn-clear-route"
+              class="hidden flex items-center justify-center gap-2 bg-white/80 backdrop-blur border border-slate-200 py-3 rounded-xl text-slate-600 font-bold shadow-sm hover:bg-white transition-all w-full">
+              <span class="material-symbols-outlined">close</span>
+              Xóa lộ trình
+            </button>
+          </div>
+        </div>
+
+        <!-- TAB CONTENT: DESCRIPTION -->
+        <div id="sidebar-content-desc" class="hidden flex flex-col gap-3">
+          <div class="flex items-center gap-2 text-slate-800 font-black text-sm mb-1">
+            <span class="material-symbols-outlined text-[#F27024]">auto_stories</span>
+            Tóm tắt lịch sử & Câu chuyện
+          </div>
+          <div class="p-4 bg-white/50 rounded-2xl border border-white/60 shadow-sm leading-relaxed text-xs">
+            <p id="sidebar-desc" class="text-slate-700 font-medium leading-relaxed whitespace-pre-line text-sm"></p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Bottom UI Area -->
+    <div class="fixed bottom-0 left-0 right-0 z-40 pointer-events-none p-6 pb-20 md:pb-6">
+      <div class="flex items-end justify-between w-full">
+
+        <!-- Heritage Carousel -->
+        <div id="carousel-container" class="flex-1 max-w-4xl px-8 md:ml-[320px] pointer-events-auto w-full transition-all duration-300">
+          <div id="hot-places-swiper" class="swiper w-full">
+            <div class="swiper-wrapper pb-2" id="places-list">
+              <!-- Dynamic Items Injected Here -->
+            </div>
+          </div>
+        </div>
+        <!-- Right Action Button -->
+        <div class="pointer-events-auto hidden md:flex flex-col items-end gap-4 ml-auto">
+          <button id="btn-layers"
+            class="flex items-center gap-2 bg-gradient-to-r from-primary to-primary-container px-6 py-4 rounded-3xl text-white shadow-2xl hover:shadow-primary/20 transition-all group">
+            <span class="text-sm font-extrabold tracking-wide uppercase">Danh sách Di tích</span>
+            <span class="material-symbols-outlined group-hover:-translate-y-1 transition-transform"
+              data-icon="keyboard_arrow_up">keyboard_arrow_up</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mini Map Panel -->
+    <div id="mini-map-panel" class="fixed bottom-24 md:bottom-6 left-6 z-50 pointer-events-auto transition-all duration-500 ease-out transform scale-100 opacity-100">
+      <!-- Expanded State -->
+      <div id="mini-map-expanded" class="p-3 rounded-[1.5rem] shadow-2xl flex flex-col gap-2 w-[310px] transition-all duration-300 relative" style="background: rgba(15, 23, 42, 0.92); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 25px 50px rgba(0,0,0,0.4), 0 0 40px rgba(242, 112, 36, 0.08);">
+        <!-- Close Button -->
+        <button id="btn-minimize-minimap" class="absolute top-2.5 right-2.5 w-6 h-6 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 text-white/60 hover:text-white transition-all active:scale-90 z-10">
+          <span class="material-symbols-outlined text-sm">close</span>
+        </button>
+
+        <!-- Header -->
+        <div class="flex items-center gap-2 pr-6 px-1">
+          <span class="material-symbols-outlined text-[#F27024] text-lg">map</span>
+          <span class="text-[10px] font-black uppercase text-white/90 tracking-widest">Bản Đồ 3D</span>
+        </div>
+
+        <!-- Canvas Container -->
+        <div class="flex gap-2 items-center justify-center rounded-xl p-1.5" style="background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.06);">
+          <!-- Vietnam Mini Map -->
+          <div class="flex flex-col items-center gap-1 flex-1 relative">
+            <canvas id="canvas-vietnam" width="130" height="160" class="cursor-pointer hover:scale-[1.03] transition-transform duration-300 rounded-lg"></canvas>
+            <span class="text-[8px] font-bold text-white/40 tracking-widest uppercase">Việt Nam</span>
+          </div>
+
+          <!-- Divider line -->
+          <div class="w-px h-28 bg-white/10"></div>
+
+          <!-- Province Mini Map -->
+          <div class="flex flex-col items-center gap-1 flex-1 relative" id="province-minimap-container">
+            <canvas id="canvas-province" width="130" height="160" class="transition-transform duration-300 rounded-lg"></canvas>
+            <span id="province-minimap-name" class="text-[8px] font-bold text-[#F27024] tracking-wider text-center truncate max-w-[110px] uppercase">Chọn tỉnh</span>
+          </div>
+        </div>
+
+        <!-- Legend Quần Đảo -->
+        <div class="flex items-center justify-center gap-4 px-1 pb-1 pt-0.5 border-t border-white/5">
+          <div class="flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-[#22d3ee] shadow-[0_0_6px_#22d3ee]"></span>
+            <span class="text-[7.5px] text-white/50 font-bold uppercase tracking-wider">QĐ. Hoàng Sa</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-[#fbbf24] shadow-[0_0_6px_#fbbf24]"></span>
+            <span class="text-[7.5px] text-white/50 font-bold uppercase tracking-wider">QĐ. Trường Sa</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom Nav (Mobile Only) -->
+    <nav
+      class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 bg-white/85 dark:bg-slate-900/85 backdrop-blur-xl rounded-t-[1.5rem] shadow-[0_-8px_30px_rgba(0,0,0,0.05)] md:hidden pointer-events-auto">
+      <div
+        class="flex flex-col items-center justify-center text-sky-700 bg-sky-50 rounded-xl px-3 py-1 scale-110 duration-200">
+        <span class="material-symbols-outlined">explore</span>
+        <span class="font-['Plus_Jakarta_Sans'] text-[10px] font-bold uppercase tracking-widest mt-1">Khám Phá</span>
+      </div>
+      <div
+        class="flex flex-col items-center justify-center text-slate-400 hover:bg-slate-50 transition-all cursor-pointer">
+        <span class="material-symbols-outlined">history_edu</span>
+        <span class="font-['Plus_Jakarta_Sans'] text-[10px] font-bold uppercase tracking-widest mt-1">Lịch Sử</span>
+      </div>
+    </nav>
+  <!-- 360 Panorama Modal -->
+  <div id="panorama-modal" class="fixed inset-0 z-[9999] hidden flex-col items-center justify-center bg-slate-950/80 backdrop-blur-md p-4">
+    <div class="relative w-full max-w-5xl h-[80vh] bg-slate-900 border border-slate-700/50 rounded-3xl overflow-hidden shadow-2xl flex flex-col">
+      <!-- Header -->
+      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-slate-900/90 backdrop-blur">
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-[#F27024] text-2xl">360</span>
+          <h3 id="panorama-title" class="text-lg font-bold text-white leading-tight"></h3>
+        </div>
+        <button id="close-panorama" class="w-10 h-10 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition-all duration-200">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <!-- Body -->
+      <div class="flex-1 w-full relative">
+        <!-- Spinner loading -->
+        <div id="panorama-loader" class="absolute inset-0 bg-slate-900 flex flex-col items-center justify-center text-slate-400 gap-3 z-10">
+          <span class="material-symbols-outlined animate-spin text-3xl">autorenew</span>
+          <span class="text-xs font-semibold">Đang tải không gian 360°...</span>
+        </div>
+        <!-- Container for direct Pannellum -->
+        <div id="panorama-viewer" class="w-full h-full"></div>
+        <!-- Frame for External Embed URL -->
+        <iframe id="panorama-iframe" class="w-full h-full hidden border-none" allowfullscreen></iframe>
+      </div>
+      <!-- Scene Selection Tab Bar (Hidden by default, shown when multiple scenes exist) -->
+      <div id="panorama-scenes-container" class="hidden px-6 py-4 border-t border-slate-800/80 bg-slate-950/40 gap-3 overflow-x-auto whitespace-nowrap flex items-center justify-start md:justify-center min-h-[76px] transition-all duration-300">
+        <!-- Scenes list will be dynamically rendered here as premium buttons -->
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+
+</html>

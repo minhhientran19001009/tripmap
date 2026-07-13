@@ -1,0 +1,196 @@
+[
+  {
+    "name": "Xã Bình Lục, Huyện Bình Lục, Hà Nam, Việt Nam",
+    "osm_id": 19539232,
+    "osm_type": "relation",
+    "display_name": "Xã Bình Lục, Tỉnh Ninh Bình, Việt Nam"
+  },
+  {
+    "name": "Xã Bình Mỹ, Huyện Bình Lục, Hà Nam, Việt Nam",
+    "osm_id": 19539231,
+    "osm_type": "relation",
+    "display_name": "Xã Bình Mỹ, Tỉnh Ninh Bình, Việt Nam"
+  },
+  {
+    "name": "Xã Bình An, Huyện Bình Lục, Hà Nam, Việt Nam",
+    "osm_id": 19539234,
+    "osm_type": "relation",
+    "display_name": "Xã Bình An, Tỉnh Ninh Bình, Việt Nam"
+  },
+  {
+    "name": "Xã Bình Giang, Huyện Bình Lục, Hà Nam, Việt Nam",
+    "osm_id": 19539233,
+    "osm_type": "relation",
+    "display_name": "Xã Bình Giang, Tỉnh Ninh Bình, Việt Nam"
+  },
+  {
+    "name": "Xã Bình Sơn, Huyện Bình Lục, Hà Nam, Việt Nam",
+    "osm_id": 19539230,
+    "osm_type": "relation",
+    "display_name": "Xã Bình Sơn, Tỉnh Ninh Bình, Việt Nam"
+  },
+  {
+    "name": "Xã Liêm Hà, Huyện Thanh Liêm, Hà Nam, Việt Nam",
+    "osm_id": 19539198,
+    "osm_type": "relation",
+    "display_name": "Xã Liêm Hà, Tỉnh Ninh Bình, Việt Nam"
+  },
+  {
+    "name": "Xã Tân Thanh, Huyện Thanh Liêm, Hà Nam, Việt Nam",
+    "error": "Not found"
+  },
+  {
+    "name": "Xã Thanh Bình, Huyện Thanh Liêm, Hà Nam, Việt Nam",
+    "error": "Not found"
+  },
+  {
+    "name": "Xã Thanh Lâm, Huyện Thanh Liêm, Hà Nam, Việt Nam",
+    "osm_id": 19539160,
+    "osm_type": "relation",
+    "display_name": "Xã Thanh Lâm, Tỉnh Ninh Bình, Việt Nam"
+  },
+  {
+    "name": "Xã Thanh Liêm, Huyện Thanh Liêm, Hà Nam, Việt Nam",
+    "osm_id": 19539159,
+    "osm_type": "relation",
+    "display_name": "Xã Thanh Liêm, Tỉnh Ninh Bình, Việt Nam"
+  },
+  {
+    "name": "Xã Lý Nhân, Huyện Lý Nhân, Hà Nam, Việt Nam",
+    "osm_id": 19539195,
+    "osm_type": "relation",
+    "display_name": "Xã Lý Nhân, Tỉnh Ninh Bình, Việt Nam"
+  },
+  {
+    "name": "Xã Nam Xang, Huyện Lý Nhân, Hà Nam, Việt Nam",
+    "osm_id": 19539184,
+    "osm_type": "relation",
+    "display_name": "Xã Nam Xang, Tỉnh Ninh Bình, Việt Nam"
+  },
+  {
+    "name": "Xã Bắc Lý, Huyện Lý Nhân, Hà Nam, Việt Nam",
+    "osm_id": 19539235,
+    "osm_type": "relation",
+    "display_name": "Xã Bắc Lý, Tỉnh Ninh Bình, Việt Nam"
+  },
+  {
+    "name": "Xã Vĩnh Trụ, Huyện Lý Nhân, Hà Nam, Việt Nam",
+    "osm_id": 19539151,
+    "osm_type": "relation",
+    "display_name": "Xã Vĩnh Trụ, Tỉnh Ninh Bình, Việt Nam"
+  },
+  {
+    "name": "Xã Trần Thương, Huyện Lý Nhân, Hà Nam, Việt Nam",
+    "osm_id": 19539155,
+    "osm_type": "relation",
+    "display_name": "Xã Trần Thương, Tỉnh Ninh Bình, Việt Nam"
+  },
+  {
+    "name": "Xã Nhân Hà, Huyện Lý Nhân, Hà Nam, Việt Nam",
+    "osm_id": 19539179,
+    "osm_type": "relation",
+    "display_name": "Xã Nhân Hà, Tỉnh Ninh Bình, Việt Nam"
+  },
+  {
+    "name": "Xã Nam Lý, Huyện Lý Nhân, Hà Nam, Việt Nam",
+    "osm_id": 19539188,
+    "osm_type": "relation",
+    "display_name": "Xã Nam Lý, Tỉnh Ninh Bình, Việt Nam"
+  },
+  {
+    "name": "Phường Duy Tiên, Thị xã Duy Tiên, Hà Nam, Việt Nam",
+    "osm_id": 19539218,
+    "osm_type": "relation",
+    "display_name": "Phường Duy Tiên, Tỉnh Ninh Bình, Việt Nam"
+  },
+  {
+    "name": "Phường Duy Tân, Thị xã Duy Tiên, Hà Nam, Việt Nam",
+    "osm_id": 19539219,
+    "osm_type": "relation",
+    "display_name": "Phường Duy Tân, Tỉnh Ninh Bình, Việt Nam"
+  },
+  {
+    "name": "Phường Đồng Văn, Thị xã Duy Tiên, Hà Nam, Việt Nam",
+    "osm_id": 19539221,
+    "osm_type": "relation",
+    "display_name": "Phường Đồng Văn, Tỉnh Ninh Bình, 03513, Việt Nam"
+  },
+  {
+    "name": "Phường Duy Hà, Thị xã Duy Tiên, Hà Nam, Việt Nam",
+    "osm_id": 19539220,
+    "osm_type": "relation",
+    "display_name": "Phường Duy Hà, Tỉnh Ninh Bình, Việt Nam"
+  },
+  {
+    "name": "Phường Tiên Sơn, Thị xã Kim Bảng, Hà Nam, Việt Nam",
+    "osm_id": 19539156,
+    "osm_type": "relation",
+    "display_name": "Phường Tiên Sơn, Tỉnh Ninh Bình, Việt Nam"
+  },
+  {
+    "name": "Phường Lê Hồ, Thị xã Kim Bảng, Hà Nam, Việt Nam",
+    "osm_id": 19539199,
+    "osm_type": "relation",
+    "display_name": "Phường Lê Hồ, Tỉnh Ninh Bình, Việt Nam"
+  },
+  {
+    "name": "Phường Nguyễn Úy, Thị xã Kim Bảng, Hà Nam, Việt Nam",
+    "osm_id": 19539180,
+    "osm_type": "relation",
+    "display_name": "Phường Nguyễn Úy, Tỉnh Ninh Bình, Việt Nam"
+  },
+  {
+    "name": "Phường Lý Thường Kiệt, Thị xã Kim Bảng, Hà Nam, Việt Nam",
+    "osm_id": 19539194,
+    "osm_type": "relation",
+    "display_name": "Phường Lý Thường Kiệt, Tỉnh Ninh Bình, Việt Nam"
+  },
+  {
+    "name": "Phường Kim Thanh, Thị xã Kim Bảng, Hà Nam, Việt Nam",
+    "osm_id": 19539200,
+    "osm_type": "relation",
+    "display_name": "Phường Kim Thanh, Tỉnh Ninh Bình, Việt Nam"
+  },
+  {
+    "name": "Phường Tam Chúc, Thị xã Kim Bảng, Hà Nam, Việt Nam",
+    "osm_id": 19539166,
+    "osm_type": "relation",
+    "display_name": "Phường Tam Chúc, Tỉnh Ninh Bình, Việt Nam"
+  },
+  {
+    "name": "Phường Kim Bảng, Thị xã Kim Bảng, Hà Nam, Việt Nam",
+    "osm_id": 19539201,
+    "osm_type": "relation",
+    "display_name": "Phường Kim Bảng, Tỉnh Ninh Bình, Việt Nam"
+  },
+  {
+    "name": "Phường Hà Nam, Thành phố Phủ Lý, Hà Nam, Việt Nam",
+    "osm_id": 19539210,
+    "osm_type": "relation",
+    "display_name": "Phường Hà Nam, Tỉnh Ninh Bình, Việt Nam"
+  },
+  {
+    "name": "Phường Phù Vân, Thành phố Phủ Lý, Hà Nam, Việt Nam",
+    "osm_id": 19539171,
+    "osm_type": "relation",
+    "display_name": "Phường Phù Vân, Tỉnh Ninh Bình, Việt Nam"
+  },
+  {
+    "name": "Phường Châu Sơn, Thành phố Phủ Lý, Hà Nam, Việt Nam",
+    "osm_id": 19539228,
+    "osm_type": "relation",
+    "display_name": "Phường Châu Sơn, Tỉnh Ninh Bình, Việt Nam"
+  },
+  {
+    "name": "Phường Phủ Lý, Thành phố Phủ Lý, Hà Nam, Việt Nam",
+    "osm_id": 7121472,
+    "osm_type": "relation",
+    "display_name": "Thành phố Phủ Lý, Phường Phủ Lý, Tỉnh Ninh Bình, Việt Nam"
+  },
+  {
+    "name": "Phường Liêm Tuyền, Thành phố Phủ Lý, Hà Nam, Việt Nam",
+    "osm_id": 19539197,
+    "osm_type": "relation",
+    "display_name": "Phường Liêm Tuyền, Tỉnh Ninh Bình, Việt Nam"
+  }
+]
